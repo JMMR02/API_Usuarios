@@ -1,0 +1,67 @@
+<div class="container">
+
+  <h2>Registrar Usuario</h2>
+
+  <form [formGroup]="formulario" (ngSubmit)="guardar()">
+
+    <div class="row">
+      <input type="text" placeholder="Nombre"
+        formControlName="nombreUsuario">
+
+      <input type="text" placeholder="Apellidos"
+        formControlName="apellidosUsuario">
+    </div>
+
+    <div class="row">
+      <input type="email" placeholder="Email"
+        formControlName="emailUsuario">
+
+      <input type="text" placeholder="Usuario"
+        formControlName="userUsuario">
+    </div>
+
+    <div class="row">
+      <input type="password" placeholder="Contraseña"
+        formControlName="passUsuario">
+
+      <select formControlName="fkIdRol">
+  <option value="">Seleccione Rol</option>
+
+    @for (rol of roles; track rol.idRol) {
+    <option [value]="rol.idRol">
+      {{ rol.nombreRol }}
+    </option>
+    }
+
+    </select>
+
+      <button type="submit">Guardar</button>
+    </div>
+
+  </form>
+
+  <hr>
+
+  <h2>Lista de Usuarios</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Usuario</th>
+        <th>Rol</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let u of usuarios">
+        <td>{{ u.nombreUsuario }}</td>
+        <td>{{ u.emailUsuario }}</td>
+        <td>{{ u.userUsuario }}</td>
+        <td>{{ u.fkIdRol?.nombreRol }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
